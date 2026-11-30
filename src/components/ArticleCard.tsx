@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { Article } from "@/types/article";
 import BookmarkButton from "@/components/BookmarkButton";
+import type { Article } from "@/types/article";
 
 export default function ArticleCard({ article }: { article: Article }) {
   return (
@@ -19,7 +19,8 @@ export default function ArticleCard({ article }: { article: Article }) {
         </div>
       )}
 
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className="flex items-start justify-between gap-2">
           <ul className="flex flex-wrap gap-2">
             {article.tags.slice(0, 3).map((tag) => (
               <li
