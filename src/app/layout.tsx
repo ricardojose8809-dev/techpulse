@@ -3,6 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: { default: "TechPulse", template: "%s | TechPulse" },
   description: "Lector de artículos tech con datos de Dev.to",
 };

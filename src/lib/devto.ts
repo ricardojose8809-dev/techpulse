@@ -1,6 +1,6 @@
 import type { Article, ArticleDetail } from "@/types/article";
 
-const BASE = "https://dev.to/api";
+const BASE = process.env.DEVTO_API_URL ?? "https://dev.to/api";
 
 // Dev.to devuelve tag_list como array en el listado y como string en el detalle
 function normalizeTags(tagList: unknown): string[] {
