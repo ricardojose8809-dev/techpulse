@@ -44,3 +44,19 @@ export async function getArticle(id: string): Promise<ArticleDetail | null> {
   if (!res.ok) throw new Error(`Dev.to API respondió ${res.status}`);
   return normalize(await res.json()) as ArticleDetail;
 }
+// Versión liviana del artículo (sin body_html) para guardarlo en localStorage
+export function toSummary(a: ArticleDetail): Article {
+  return {
+    id: a.id,
+    title: a.title,
+    description: a.description,
+    url: a.url,
+    cover_image: a.cover_image,
+    readable_publish_date: a.readable_publish_date,
+    reading_time_minutes: a.reading_time_minutes,
+    positive_reactions_count: a.positive_reactions_count,
+    comments_count: a.comments_count,
+    tags: a.tags,
+    user: a.user,
+  };
+}
