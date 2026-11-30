@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="text-lg font-bold text-cyan-400">
           ⚡ TechPulse
         </Link>
@@ -51,7 +51,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-3 border-t border-slate-800 px-4 py-4 md:hidden">
+        <ul className="flex flex-col gap-3 border-t border-slate-800 px-4 py-4 sm:px-6 md:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <Link

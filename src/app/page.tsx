@@ -7,7 +7,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="mb-12 text-center">
+      <section className="mb-14 text-center">
         <h1 className="text-4xl font-bold sm:text-5xl">
           Lo mejor del mundo <span className="text-cyan-400">tech</span>
         </h1>
@@ -23,7 +23,7 @@ export default async function HomePage() {
       </section>
 
       <h2 className="mb-6 text-2xl font-semibold">Tendencias de la semana</h2>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {articles.map((a) => (
           <ArticleCard key={a.id} article={a} />
         ))}
