@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ TechPulse
 
-## Getting Started
+Lector de artículos tech construido con **Next.js 16 (App Router)** y **TypeScript**, con datos de la API pública de [Dev.to](https://developers.forem.com/api). Proyecto desarrollado con el flujo de **Vibe Coding** (ver [VIBE_CODING.md](./VIBE_CODING.md)).
 
-First, run the development server:
+🔗 **Demo en producción:** https://techpulse-five-livid.vercel.app
+
+## Funcionalidades
+
+- Home con las tendencias de la semana (Server Component)
+- Explorador de artículos con filtro por tag, búsqueda por texto y paginación (Client Component)
+- Detalle de artículo con contenido formateado y metadatos dinámicos
+- Guardados persistentes en `localStorage`
+- Diseño responsive (móvil y escritorio) con navbar adaptable
+- Estados de carga (`loading.tsx`, skeletons) y de error (`error.tsx`, reintento), más página 404
+
+## Stack
+
+- Next.js 16 (App Router) · React · TypeScript
+- Tailwind CSS + `@tailwindcss/typography`
+- Route Handlers como capa propia sobre la API de Dev.to
+- pnpm · Vercel
+
+## Rutas
+
+| Ruta | Descripción | Tipo |
+| --- | --- | --- |
+| `/` | Tendencias de la semana | Server |
+| `/articles` | Listado con filtros y paginación | Server + Client |
+| `/articles/[id]` | Detalle del artículo | Server |
+| `/bookmarks` | Artículos guardados | Server + Client |
+| `/about` | Información del proyecto | Server |
+| `/api/articles` | Route Handler: listado (`?tag=&page=`) | API |
+| `/api/articles/[id]` | Route Handler: detalle | API |
+
+## Instalación
+
+Requisitos: Node.js 20.9 o superior y [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/ricardojose8809-dev/techpulse.git
+cd techpulse
+pnpm install
+cp .env.example .env.local   # en PowerShell: Copy-Item .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La app queda disponible en http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Descripción | Valor por defecto |
+| --- | --- | --- |
+| `DEVTO_API_URL` | URL base de la API de Dev.to (solo servidor) | `https://dev.to/api` |
+| `NEXT_PUBLIC_SITE_URL` | URL pública del sitio (metadatos SEO) | `http://localhost:3000` |
 
-## Learn More
+No se requieren claves secretas. Los valores se definen en `.env.local` (no versionado); `.env.example` documenta las variables necesarias.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev      # servidor de desarrollo
+pnpm build    # build de producción
+pnpm start    # servidor de producción
+pnpm lint     # ESLint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── api/articles/          # Route Handlers
+│   ├── articles/              # listado y detalle
+│   ├── bookmarks/ · about/
+│   ├── layout.tsx · page.tsx
+│   └── loading.tsx · error.tsx · not-found.tsx
+├── components/                # Navbar, ArticleCard, ArticleExplorer, ...
+├── hooks/useBookmarks.ts
+├── lib/devto.ts               # cliente de la API
+└── types/article.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Despliegue
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Desplegado en Vercel desde la rama `main`. Para replicarlo: importar el repositorio en Vercel y definir `NEXT_PUBLIC_SITE_URL` con la URL de producción.
+
+## Proceso de desarrollo
+
+El registro de prompts, iteraciones, decisiones técnicas y desafíos está en [VIBE_CODING.md](./VIBE_CODING.md).
