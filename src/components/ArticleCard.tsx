@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Article } from "@/types/article";
+import BookmarkButton from "@/components/BookmarkButton";
 
 export default function ArticleCard({ article }: { article: Article }) {
   return (
@@ -18,17 +19,19 @@ export default function ArticleCard({ article }: { article: Article }) {
         </div>
       )}
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <ul className="flex flex-wrap gap-2">
-          {article.tags.slice(0, 3).map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-cyan-300"
-            >
-              #{tag}
-            </li>
-          ))}
-        </ul>
+      <div className="flex items-start justify-between gap-2">
+          <ul className="flex flex-wrap gap-2">
+            {article.tags.slice(0, 3).map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-cyan-300"
+              >
+                #{tag}
+              </li>
+            ))}
+          </ul>
+          <BookmarkButton article={article} />
+        </div>
 
         <h2 className="text-lg font-semibold leading-snug">
           <Link href={`/articles/${article.id}`} className="hover:text-cyan-400">
